@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# Architecture
+
+- Keep route modules in `src/routes`, shared site chrome in `__root.tsx`, and service/location content in `src/data`; this preserves every original URL with TanStack Router.
+- Submit contact requests through `src/lib/leads.functions.ts` using validation, Lovable Cloud server access, and owner notification; this keeps stored leads private while delivering enquiries.

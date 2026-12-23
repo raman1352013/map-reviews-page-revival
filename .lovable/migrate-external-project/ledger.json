@@ -1,0 +1,111 @@
+{
+  "source": "code archive: Felix-Electric-main.zip",
+  "target": "Lovable TanStack Start web app with Lovable Cloud",
+  "capabilities": [
+    {
+      "capability": "application code and all static/dynamic routes",
+      "source": "src/**/*",
+      "outcome": "recreate in TanStack Start while preserving content, styling and behavior",
+      "status": "verified",
+      "next_action": "No code action remains; browser and route tests passed"
+    },
+    {
+      "capability": "leads schema",
+      "source": "supabase/migrations/20260919113328_create_leads_table.sql",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Schema is active in Lovable Cloud"
+    },
+    {
+      "capability": "existing lead records",
+      "source": "no record export in archive",
+      "outcome": "migrate when supplied",
+      "status": "pending",
+      "next_action": "request sanitized CSV or JSON export of leads after preview"
+    },
+    {
+      "capability": "owner notification email",
+      "source": "contact form requirement",
+      "outcome": "email each stored quote request to the project owner at the Lovable sign-in address",
+      "status": "verified",
+      "next_action": "Test returned sent:true; hourly workspace sending limits still apply"
+    },
+    {
+      "capability": "auth identities and user profiles",
+      "source": "no authentication call sites or user schema detected",
+      "outcome": "not present in source",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "authorization",
+      "source": "public lead insert; no public read/update/delete policies",
+      "outcome": "server-validated public submissions; private stored leads with no anonymous read/write policies",
+      "status": "verified",
+      "next_action": "Anonymous reads returned HTTP 403; real server submission passed"
+    },
+    {
+      "capability": "uploaded file metadata and bytes",
+      "source": "no storage call sites or buckets detected",
+      "outcome": "not present in source",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "Google Maps service and review link",
+      "source": "src/data/business.ts and map iframes",
+      "outcome": "preserve existing public embed and links",
+      "status": "verified",
+      "next_action": "Map and review links are preserved; map rendered in the browser"
+    },
+    {
+      "capability": "Pexels-hosted website imagery",
+      "source": "src/data/business.ts",
+      "outcome": "preserve existing public image URLs",
+      "status": "verified",
+      "next_action": "Homepage and service images loaded successfully"
+    },
+    {
+      "capability": "public API endpoints and callbacks",
+      "source": "none detected",
+      "outcome": "not present in source",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "webhooks and unknown external callers",
+      "source": "none detected",
+      "outcome": "not present in source",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "scheduled jobs",
+      "source": "no scheduled runtime jobs detected; sitemap generator is a manual script",
+      "outcome": "preserve generated sitemap and robots files",
+      "status": "verified",
+      "next_action": "Sitemap and robots.txt return successfully"
+    },
+    {
+      "capability": "secrets and environment settings",
+      "source": "VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY",
+      "outcome": "replace source database connection with Lovable Cloud; do not request old keys",
+      "status": "verified",
+      "next_action": "Integrated Lovable Cloud configuration passed a real submission"
+    },
+    {
+      "capability": "domain and URL cutover",
+      "source": "https://www.felixelectricllc.com canonical URLs, sitemap and metadata",
+      "outcome": "preserve original URLs and canonical metadata",
+      "status": "pending",
+      "next_action": "publish and reconnect the existing custom domain when ready"
+    },
+    {
+      "capability": "end-to-end verification",
+      "source": "all routes and contact lead submission",
+      "outcome": "verify in Lovable",
+      "status": "verified",
+      "next_action": "Build, four tests, browser routes, mobile navigation, form storage, owner email, and anonymous-read denial passed"
+    }
+  ]
+}
