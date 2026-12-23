@@ -9,6 +9,8 @@ import { business, images } from '@/data/business';
 import { services, serviceAreas, reviews, generalFaqs } from '@/data/services';
 import CTASection from '@/components/CTASection';
 import { useReveal } from '@/hooks/useReveal';
+import HeroBackground from '@/components/HeroBackground';
+import heroVideo from '@/assets/electrician-work-loop.mp4.asset.json';
 
 const iconMap: Record<string, typeof HomeIcon> = {
   Home: HomeIcon, Building2, Wrench, Siren, Zap, BatteryCharging, Lightbulb, ToggleRight, Fan, ShieldCheck,
@@ -36,7 +38,7 @@ export default function Home() {
 {/* HERO */}
       <section className="relative min-h-[100svh] overflow-hidden">
         <div className="absolute inset-0">
-          <img src={images.hero} alt={images.heroAlt} className="h-full w-full object-cover" loading="eager" />
+          <HeroBackground src={heroVideo.url} poster={images.hero} posterAlt={images.heroAlt} />
           <div className="absolute inset-0 bg-linear-to-r from-background via-background/90 to-background/40" />
           <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-background/60" />
         </div>

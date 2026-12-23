@@ -10,12 +10,20 @@ type HeroBackgroundProps = {
 export default function HeroBackground({ src, poster, posterAlt }: HeroBackgroundProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  const [autoplay, setAutoplay] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const respectPreference = () => {
-      if (preference.matches) videoRef.current?.pause();
+      setAutoplay(!preference.matches);
+      if (preference.matches) {
+        videoRef.current?.pause();
+      } else {
+        void videoRef.current?.play().catch(() => setPlaying(false));
+      }
     };
 
     respectPreference();
@@ -47,7 +55,7 @@ export default function HeroBackground({ src, poster, posterAlt }: HeroBackgroun
       <video
         ref={videoRef}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
-        autoPlay
+        autoPlay={autoplay}
         muted
         loop
         playsInline
@@ -63,7 +71,7 @@ export default function HeroBackground({ src, poster, posterAlt }: HeroBackgroun
       >
         <source src={src} type="video/mp4" />
       </video>
-      {ready && (
+      {mounted && (
         <button
           type="button"
           onClick={togglePlayback}
